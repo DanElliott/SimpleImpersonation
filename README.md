@@ -17,10 +17,10 @@ Thus, SimpleImpersonation will not help you authenticate on a remote computer.  
 PM> Install-Package SimpleImpersonation
 ```
 
-As of version 4.0.0, this library should work well with all of the following:
-  - .NET 5 or greater
-  - .NET Core 2.0 or greater
-  - .NET Framework 4.6.1 and greater
+Version 4.2.0 supports the following target frameworks on Windows:
+  - .NET 10 (`net10.0-windows`)
+  - .NET Standard 2.0, for .NET Core 2.0 or later and .NET 5 or later
+  - .NET Framework 4.6.1 or later (`net461`)
 
 Note that .NET Framework versions less than 4.6.1 are no longer supported.
 

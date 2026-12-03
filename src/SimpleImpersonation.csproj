@@ -2,11 +2,13 @@
 
   <PropertyGroup>
     <Description>A tiny library that lets you impersonate any user, by acting as a managed wrapper for the LogonUser Win32 function.</Description>
-    <Authors>Matt Johnson-Pint</Authors>
+    <Authors>Matt Johnson-Pint; Daniel Elliott</Authors>
     <TargetFrameworks>net10.0-windows;netstandard2.0;net461</TargetFrameworks>
     <PackageId>SimpleImpersonation</PackageId>
     <PackageTags>impersonation user password domain logonuser win32</PackageTags>
-    <PackageProjectUrl>https://github.com/mattjohnsonpint/SimpleImpersonation</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/DanElliott/SimpleImpersonation</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/DanElliott/SimpleImpersonation</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Version>4.2.0</Version>
   </PropertyGroup>
