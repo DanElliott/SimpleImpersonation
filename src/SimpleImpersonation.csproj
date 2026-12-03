@@ -10,7 +10,7 @@
     <RepositoryUrl>https://github.com/DanElliott/SimpleImpersonation</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <Version>4.2.0</Version>
+    <Version>4.3.0</Version>
   </PropertyGroup>
 
   <PropertyGroup>
