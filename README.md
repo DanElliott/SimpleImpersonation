@@ -112,3 +112,18 @@ In order to verify that this library can impersonate a user, the unit tests will
 and then delete the account when the test run is complete.  To achieve this, the tests must be run as an elevated "administrator" account.
 
 You can "run as administrator" on a command prompt window and run `dotnet test` on the test project, or you can launch Visual Studio as an administrator and execute the tests from there.
+
+## Build and CI
+
+The CI build runs on Windows because the library and its tests use Windows APIs. Run the same pipeline locally from the repository root with:
+
+```powershell
+dotnet tool restore
+dotnet cake build.cake --target=Default
+```
+
+The build requires the .NET 10 SDK and .NET 8 runtime/SDK; CI pins SDKs 10.0.404 and 8.0.428. Tests run for `net10.0-windows`, `net8.0-windows`, and `net461` and require an elevated administrator account. The pipeline uses VSTest and writes test results to `Artifacts/Tests/0/<target-framework>/`, the NuGet package to `Artifacts/Packages/0/`, and the computed version to `Artifacts/version.txt`. This library has no application publish output.
+
+Git tags are the CI version source and use bare SemVer names such as `4.2.0` (no `v` prefix). Release Drafter creates drafts only; before publishing, ensure its proposed tag matches the commit being released. The project’s static `<Version>` remains in effect for ordinary local builds.
+
+Dependabot checks NuGet dependencies and GitHub Actions weekly. Review the local tool manifest (`.config/dotnet-tools.json`) as part of maintenance; update its pinned tools with `dotnet tool update cake.tool --version <version>` and `dotnet tool update minver-cli --version <version>`, then restore and run the pipeline.
